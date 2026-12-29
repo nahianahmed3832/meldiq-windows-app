@@ -24,7 +24,7 @@ export function openInApp(engine: Engine, href: string): boolean {
       engine.notice("info", "You can't open this message: you're not in that conversation.");
       return true;
     }
-    navigate({ section: c.type === "CHANNEL" ? "home" : "dms", conversationId: c.id });
+    navigate({ section: c.type === "CHANNEL" ? "home" : "dms", conversationId: c.id, archive: c.archived });
     // The list mounts after navigation; then the message is found (older pages load if needed) and highlighted.
     setTimeout(() => {
       void jumpTo(engine, c.id, target.messageId).then((found) => {

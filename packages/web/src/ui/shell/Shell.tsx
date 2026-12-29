@@ -8,6 +8,7 @@ import { shallowEqual, useEngine, useOrbit } from "../../application/orbit";
 import { getPrefs, setPrefs, usePrefs } from "../../application/prefs";
 import { ConsentPage } from "../oauth/ConsentPage";
 import { isFullPage, navigate, type Route, routeHref, useRoute } from "../../application/router";
+import { channelLanding } from "../../application/channelMove";
 import { rememberPlace } from "../../application/lastPlace";
 import { rememberReturning } from "../../application/splash";
 import { ConversationView, MessagesSkeleton } from "../chat/ConversationView";
@@ -95,7 +96,12 @@ export type ShellDialog =
  */
 export function Shell({ onSignedOut }: { onSignedOut: () => void }) {
   const engine = useEngine();
-  const route = useRoute();
+  const requested = useRoute();
+  const moved = useOrbit((s) => s.synced ? channelLanding(requested, s.conversations) : null);
+  const route = useMemo<Route>(() => moved ? { ...requested, section: "home", conversationId: moved } : requested, [moved, requested]);
+  useLayoutEffect(() => {
+    if (moved) navigate({ section: "home", conversationId: moved }, true);
+  }, [moved]);
   const prefs = usePrefs();
   const orgIds = useOrbit((s) => s.orgs.map((o) => o.id), shallowEqual);
   const communities = useOrbit((s) => s.server?.features.includes("community-channels") ?? false);

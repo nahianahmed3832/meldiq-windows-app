@@ -1,3 +1,4 @@
+import { channelPath } from '../shared/channelPath';
 import { net, app, BrowserWindow, Menu, Tray, nativeImage, ipcMain, shell, dialog, session, safeStorage, Notification, desktopCapturer, screen, powerMonitor, autoUpdater as nativeUpdater } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -119,6 +120,10 @@ async function external(raw: unknown, confirm = true) {
   if (!url || !main) throw new Error('Only valid HTTPS links can open outside Meldiq.');
   const u = new URL(url);
   const own = ['meldiq.app', 'www.meldiq.app', 'web.meldiq.app'].includes(u.hostname);
+  if (own && !u.search && !u.hash) {
+    const path = channelPath(u.pathname);
+    if (path) return navigate(path);
+  }
   if (!own && confirm) {
     const answer = await dialog.showMessageBox(main, { type: 'question', message: `Open ${u.hostname} in your browser?`, detail: url, buttons: ['Cancel', 'Open browser'], defaultId: 0, cancelId: 0, noLink: true });
     if (answer.response !== 1) return;

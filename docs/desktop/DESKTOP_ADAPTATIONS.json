@@ -8,7 +8,7 @@
   "test/support/apiCalls.ts": "Normalize source-relative test identifiers to slash separators on Windows; preserves delegated API contract coverage instead of skipping the test.",
   "src/store/db.ts": "Include OS-sealed session tokens in the existing persistent-key allowlist so session restoration survives a renderer restart; no account data migration.",
   "src/sync/legacyImport.ts": "Preserve the OS-sealed credential field during the existing one-time legacy data cleanup; cleanup must never erase the current account session.",
-  "src/ui/shell/Shell.tsx": "Consume captured native invitation/template/message links in an already running signed-in shell, using existing pending-link workflows without reloading or interrupting calls.",
+  "src/ui/shell/Shell.tsx": "Consume captured native invitation/template/message links in an already running signed-in shell, using existing pending-link workflows without reloading or interrupting calls. Follow authorized channel moves on landing while preserving historical links.",
   "public/social-auth-callback.js": "Returns a desktop-initiated, matching social receipt to the browser handoff; preserves existing web BroadcastChannel/opener behavior.",
   "src/application/discordReturn.ts": "Routes only browser bridge-initiated state-bound Discord returns to Windows; existing web import stays unchanged.",
   "src/ui/community/DiscordImport.tsx": "Uses the native browser broker on desktop, supports cancellation, and completes the existing backend connection before preview/import.",
@@ -55,5 +55,10 @@
   "src/ui/chat/Attachments.tsx": "Show direct download controls, transfer progress and per-file selection in chat.",
   "src/ui/chat/BulkSaveBar.tsx": "Reuse the gallery batch save in chat, including cancellation and retry.",
   "src/ui/chat/MessageList.tsx": "Scope file selection to the visible conversation timeline and show its batch toolbar.",
-  "src/ui/chat/contextTarget.tsx": "Use the verified original attachment for contextual downloads in place of the preview URL."
+  "src/ui/chat/contextTarget.tsx": "Use the verified original attachment for contextual downloads in place of the preview URL.",
+  "src/api/schemas.ts": "Follow authorized channel moves on landing while preserving historical links.",
+  "src/application/router.ts": "Follow authorized channel moves on landing while preserving historical links.",
+  "src/ui/chat/inAppLinks.ts": "Follow authorized channel moves on landing while preserving historical links.",
+  "src/ui/dialogs/SearchDialog.tsx": "Follow authorized channel moves on landing while preserving historical links.",
+  "src/application/channelMove.ts": "Follow authorized channel moves on landing while preserving historical links."
 }

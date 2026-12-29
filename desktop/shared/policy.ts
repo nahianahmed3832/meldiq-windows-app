@@ -1,3 +1,4 @@
+import { channelPath } from '../shared/channelPath';
 import type { AccountTokens, PerformanceProfile, Preferences } from './contracts';
 export const ORIGIN = 'https://web.meldiq.app';
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -62,6 +63,7 @@ export function parseDeepLink(raw: unknown): DeepLink | null {
       return { kind: 'social', id, receipt, error };
     }
     let href = `/${u.hostname}${u.pathname}`.replace(/\/$/, '');
+    if (u.hostname === 'channels' || href.startsWith('/home/c/')) href = channelPath(href) ?? href;
     if (u.hostname === 'invite') {
       if (!/^\/[A-Za-z0-9-]{4,40}$/.test(u.pathname)) return null;
       href = `/join${u.pathname}`;

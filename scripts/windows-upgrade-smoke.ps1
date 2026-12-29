@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$CandidateDirectory, [string]$CandidateInstaller, [string]$BaselineReceipt = "docs/desktop/evidence/private-update-0.2.1/publication.json")
+param([Parameter(Mandatory=$true)][string]$CandidateDirectory, [string]$CandidateInstaller, [string]$BaselineReceipt = "docs/desktop/evidence/private-update-0.3.3/publication.json")
 $ErrorActionPreference = 'Stop'
 if ($env:CI -ne 'true') { throw 'Run this destructive installation harness only on a disposable CI runner, never a user laptop' }
 $baseline = Get-Content -Raw $BaselineReceipt | ConvertFrom-Json

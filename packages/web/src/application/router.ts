@@ -70,6 +70,7 @@ export type WorkspacePage =
   | "lobby";
 
 export interface Route {
+  archive?: boolean;
   section: Section;
   conversationId: string | null;
   panel: "details" | "thread" | "search" | "pinned" | "threads" | "members" | null;
@@ -148,6 +149,7 @@ export function parseRoute(where: string): Route {
   if (section === "workspace") return { ...route, workspacePage: WORKSPACE_PAGES.includes(parts[1] as WorkspacePage) ? (parts[1] as WorkspacePage) : "overview" };
   if (parts[1] === "c" && parts[2] && ID.test(parts[2])) {
     route.conversationId = parts[2];
+    if (/[?&](archive|message|messageId|thread|jump)(=|&|$)/i.test(where)) route.archive = true;
     if (parts[3] === "details") route.panel = "details";
     if (parts[3] === "search") route.panel = "search";
     if (parts[3] === "pinned") route.panel = "pinned";
@@ -176,7 +178,7 @@ export function routeHref(r: Partial<Route> & { section: Section }): string {
     if (r.panel === "members") h += "/members";
     if (r.panel === "thread" && r.threadRoot) h += `/thread/${encodeURIComponent(r.threadRoot)}`;
   }
-  return h;
+  return r.archive ? h + "?archive=1" : h;
 }
 
 export const ROUTE_EVENT = "meldiq:route";
@@ -210,7 +212,7 @@ export function appHref(raw: string, origin = location.origin): string | null {
   const section = where.split("/")[1];
   // The consent page carries its request in the query, which an in-page move would drop: the browser loads it.
   if (section === "oauth") return null;
-  return SECTIONS.includes(section as Section) ? routeHref(parseRoute(where)) : null;
+  return SECTIONS.includes(section as Section) ? routeHref(parseRoute(legacy ? where : where + u.search)) : null;
 }
 
 /**
@@ -264,7 +266,7 @@ function safeDecode(s: string): string {
 let cached: { at: string; route: Route } = { at: "", route: parseRoute("") };
 
 function snapshot(): Route {
-  const at = location.pathname;
+  const at = location.pathname + location.search;
   if (cached.at !== at) cached = { at, route: parseRoute(at) };
   return cached.route;
 }

@@ -136,6 +136,7 @@ export const zConversation = z.object({
     .transform((v) => v ?? null),
   /** Whether this person may share files here (a channel can take it away); older servers: whenever they may post. */
   canAttach: z.boolean().optional(),
+  redirectTo: z.string().optional(),
   /** While this person is timed out in the community: when it ends. */
   timedOutUntil: z
     .number()

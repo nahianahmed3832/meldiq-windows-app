@@ -167,7 +167,7 @@ export function SearchDialog({ orgId: _orgId, onClose }: { orgId: string | null;
 
   const failed = (e: unknown) => engine.notice("error", e instanceof Error ? e.message : "Couldn't open that.");
   const openMessage = (m: StoredMessage) => {
-    navigate({ section: conversations[m.conversationId]?.type === "CHANNEL" ? "home" : "dms", conversationId: m.conversationId });
+    navigate({ section: conversations[m.conversationId]?.type === "CHANNEL" ? "home" : "dms", conversationId: m.conversationId, archive: conversations[m.conversationId]?.archived });
     setTimeout(() => void jumpTo(engine, m.conversationId, m.id), 300);
   };
   const inConv = (m: StoredMessage) => (me && conversations[m.conversationId] ? conversationTitle(conversations[m.conversationId], me.userId, users) : "a conversation");
